@@ -17,7 +17,7 @@
 'use strict';
 const $=id=>document.getElementById(id),origin='https://vdo.ninja',code=$('code'),password=$('password');
 let mode='camera',frame=null,activeCode='',wake=null,epoch=0;
-const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+const random=()=>{const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';let out='';while(out.length<12){for(const n of crypto.getRandomValues(new Uint8Array(16))){if(n<248&&out.length<12)out+=alphabet[n%62];}}return out;};
 function generate(){code.value=random();password.value=random();}
 function setMode(next){mode=next;$('cameraOptions').hidden=next!=='camera';$('generate').hidden=next!=='camera';$('cameraMode').classList.toggle('secondary',next!=='camera');$('viewerMode').classList.toggle('secondary',next!=='viewer');$('start').textContent=next==='camera'?'Iniciar câmera':'Assistir ao vivo';}
 function link(){const u=new URL(location.href);u.search='';u.hash=new URLSearchParams({view:activeCode}).toString();return u.href;}
