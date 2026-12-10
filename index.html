@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>WA Monitor 0.4.4</title><link rel="preconnect" href="https://vdo.ninja"><link rel="dns-prefetch" href="https://vdo.ninja">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>WA Monitor 0.4.5 RC</title><link rel="preconnect" href="https://vdo.ninja"><link rel="dns-prefetch" href="https://vdo.ninja">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101a18;color:#eaf5f0;font:16px system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px 16px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}h1{font-size:24px;margin:0}h2{font-size:20px;margin:0 0 12px}p,small{line-height:1.5;color:#a9c0b5}small{display:block;margin-top:16px}.panel{background:#192824;border:1px solid #30463d;border-radius:20px;padding:18px;margin-bottom:16px}label{display:block;margin:14px 0 6px;font-weight:600}input,select,button,a.action{font:inherit;border-radius:12px;padding:13px;min-height:46px}input,select{width:100%;background:#101a18;border:1px solid #526b60;color:#fff}button,a.action{border:0;background:#16865e;color:white;font-weight:650;cursor:pointer;text-align:center;text-decoration:none}button.secondary,a.secondary{background:#293d34;color:#e3f4ea}button.danger{background:#8c3636}button:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.row>*{flex:1 1 130px}.wide{width:100%;margin-top:16px}.video{aspect-ratio:16/9;background:#080e0c;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:#9db4a9}.video iframe{width:100%;height:100%;border:0;display:block}.video:fullscreen{width:100%;height:100%}[hidden]{display:none!important}#status{overflow-wrap:anywhere;min-height:1.5em}a{color:#81e5b6}.tag{font-size:12px;color:#a9c0b5;border:1px solid #41594d;padding:5px 9px;border-radius:20px}
 .video{position:relative}.stamp{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font-size:12px;font-variant-numeric:tabular-nums}.stamp span{background:#000b;color:white;padding:6px 8px;border-radius:6px;overflow-wrap:anywhere}.stamp span:first-child{max-width:48%}details{margin-top:16px;border:1px solid #41594d;border-radius:12px;padding:12px}summary{cursor:pointer;font-weight:600}.panel{box-shadow:0 8px 30px #0002}#connection{color:#a9c0b5;font-size:13px}#elapsed{font-variant-numeric:tabular-nums}  .modeHelp{font-size:14px;margin:12px 0}.toolbar button{flex:1 1 90px}.health{padding:10px;border:1px solid #526b60;border-radius:10px}.health[data-state="lost"]{color:#ffd6a0;border-color:#b57d38}.health[data-state="connected"]{color:#81e5b6}.install{font-size:14px} #qrImage{background:white;padding:12px;margin:auto;width:max-content;max-width:100%;border-radius:8px}#qrImage canvas{display:block;max-width:100%;height:auto} body.video-expanded{overflow:hidden}.video.expanded{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;aspect-ratio:auto;border-radius:0;z-index:9999;background:#000}.video.expanded iframe,.video:fullscreen iframe{position:absolute;inset:0;width:100%;height:100%}.video .exit-expanded{display:none;position:absolute;bottom:max(16px,env(safe-area-inset-bottom));right:16px;z-index:3;background:#293d34ee;color:white;padding:12px 16px;min-height:44px;border:1px solid #526b60}.video.expanded .exit-expanded,.video:fullscreen .exit-expanded{display:block}.video.expanded .stamp{top:max(10px,env(safe-area-inset-top));z-index:2}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101a18"><meta name="apple-mobile-web-app-capable" content="yes"></head><body><main>
-<header><h1>WA Monitor</h1><span class="tag">Versão 0.4.4 · teste</span></header>
+<header><h1>WA Monitor</h1><span class="tag">Versão 0.4.5 RC · teste</span></header>
 <section class="panel" id="setup"><h2>Monitoramento remoto</h2><p>Use um celular como câmera e assista de outro lugar.</p>
 <div class="row"><button id="cameraMode">Usar como câmera</button><button id="viewerMode" class="secondary">Assistir</button></div>
 <p class="modeHelp" id="modeHelp">1. Escolha a câmera. 2. Inicie. 3. Compartilhe o acesso.</p><form id="form"><label for="favorites">Câmeras salvas</label><select id="favorites"><option value="">Selecionar câmera</option></select><label for="camName">Nome da câmera</label><input id="camName" maxlength="60" placeholder="Ex.: Viveiro 02"><details id="credentials" open><summary>Código e senha de acesso</summary><label for="code">Código da câmera</label><input id="code" required pattern="[A-Za-z0-9]{12,64}" maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="button" class="secondary wide" id="generate">Gerar novo código e senha</button>
@@ -16,7 +16,7 @@
 <script>
 'use strict';
 const $=id=>document.getElementById(id),origin='https://vdo.ninja',code=$('code'),password=$('password');
-let mode='camera',frame=null,activeCode='',wake=null,epoch=0,started=0,ticker=null,wasConnected=false,retryTimer=null,installPrompt=null;let statsTimer=null,lastStats=0,lastFrames=null,lastAdvance=0,statsStarted=0,statsNonce="";const nameInput=$('camName');
+let mode='camera',frame=null,activeCode='',wake=null,epoch=0,started=0,ticker=null,wasConnected=false,retryTimer=null,installPrompt=null;let statsTimer=null;const nameInput=$('camName');
 const random=()=>{const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';let out='';while(out.length<12){for(const n of crypto.getRandomValues(new Uint8Array(16))){if(n<248&&out.length<12)out+=alphabet[n%62];}}return out;};
 function generate(){code.value=random();password.value=random();} function tick(){if(!frame)return;const stamp=$('clock');if(stamp)stamp.textContent=new Date().toLocaleString('pt-BR',{timeZone:'America/Fortaleza',hour12:false});const seconds=Math.floor((Date.now()-started)/1000);$('elapsed').textContent=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':');} function favorites(){try{const a=JSON.parse(localStorage.getItem('wa-monitor-favorites')||'[]');return Array.isArray(a)?a.filter(x=>x&&/^[A-Za-z0-9]{12,64}$/.test(x.code)&&typeof x.name==='string').slice(0,30):[];}catch{return [];}}function refreshFavorites(){const list=$('favorites');list.replaceChildren(new Option('Selecionar câmera',''));for(const x of favorites())list.add(new Option(x.name||x.code,x.code));}function loadSaved(){refreshFavorites();} $('favorites').onchange=()=>{const item=favorites().find(x=>x.code===$('favorites').value);if(item){code.value=item.code;nameInput.value=item.name;password.value='';$('credentials').open=true;}};
 function setMode(next){mode=next;$('modeHelp').textContent=next==='camera'?'1. Escolha a câmera. 2. Inicie. 3. Compartilhe o acesso.':'Informe o código e a senha recebidos.';$('cameraOptions').hidden=next!=='camera';$('generate').hidden=next!=='camera';$('cameraMode').classList.toggle('secondary',next!=='camera');$('viewerMode').classList.toggle('secondary',next!=='viewer');$('start').textContent=next==='camera'?'Iniciar câmera':'Assistir ao vivo';}
@@ -24,18 +24,93 @@ function link(){const u=new URL(location.href);u.search='';u.hash=new URLSearchP
 function send(data){if(frame?.contentWindow)frame.contentWindow.postMessage(data,origin);}
 function status(s){$('status').textContent=s;}
 async function keepAwake(token){if(mode!=='camera'||!frame||!navigator.wakeLock||document.visibilityState!=='visible')return;try{const lock=await navigator.wakeLock.request('screen');if(token!==epoch||!frame){await lock.release();return;}wake=lock;}catch{}}
-function stop(){closeExpanded();clearInterval(statsTimer);statsTimer=null;$('videoHealth').hidden=true;statsNonce='';$('qrPanel').hidden=true;$('qrImage').replaceChildren();clearTimeout(retryTimer);retryTimer=null;wasConnected=false;clearInterval(ticker);ticker=null;epoch++;send({close:true});frame?.remove();frame=null;if(wake){wake.release().catch(()=>{});wake=null;}$('session').hidden=true;$('setup').hidden=false;$('video').textContent='Carregando vídeo…';status('');}
+function stop(){closeExpanded();clearInterval(statsTimer);statsTimer=null;$('videoHealth').hidden=true;$('qrPanel').hidden=true;$('qrImage').replaceChildren();clearTimeout(retryTimer);retryTimer=null;wasConnected=false;clearInterval(ticker);ticker=null;epoch++;send({close:true});frame?.remove();frame=null;if(wake){wake.release().catch(()=>{});wake=null;}$('session').hidden=true;$('setup').hidden=false;$('video').textContent='Carregando vídeo…';status('');}
 $('cameraMode').onclick=()=>{setMode('camera');$('credentials').open=false;};$('viewerMode').onclick=()=>{if(mode!=='viewer'){code.value='';password.value='';}setMode('viewer');$('credentials').open=true;};
 $('generate').onclick=generate;$('show').onclick=()=>{password.type=password.type==='password'?'text':'password';$('show').textContent=password.type==='password'?'Mostrar senha':'Ocultar senha';};
-$('form').onsubmit=e=>{e.preventDefault();if(frame)return;activeCode=code.value.trim();const u=new URL(origin+'/');const quality=$('quality').value;u.searchParams.set(mode==='camera'?'push':'view',activeCode);u.searchParams.set('cleanoutput','');u.searchParams.set('autorecover','1');u.searchParams.set('autorelay','1');u.searchParams.set('p2pfailtimeout','7000');u.searchParams.set('peerrecoversteps','5');u.searchParams.set('pendingicettl','20000');if($('networkMode').value==='relay')u.searchParams.set('relay','');if(mode==='camera'){u.searchParams.set('webcam','');u.searchParams.set('autostart','');u.searchParams.set('facing',$('facing').value);u.searchParams.set('quality',quality);}else{u.searchParams.set('bitrate',({0:5000,1:2500,2:800})[quality]);}
+$('form').onsubmit=e=>{e.preventDefault();if(frame)return;activeCode=code.value.trim();const u=new URL(origin+'/');const quality=$('quality').value;u.searchParams.set(mode==='camera'?'push':'view',activeCode);u.searchParams.set('cleanoutput','');if($('networkMode').value==='relay')u.searchParams.set('relay','');if(mode==='camera'){u.searchParams.set('webcam','');u.searchParams.set('autostart','');u.searchParams.set('facing',$('facing').value);u.searchParams.set('quality',quality);}else{u.searchParams.set('speakermute','');u.searchParams.set('bitrate',({0:5000,1:2500,2:800})[quality]);}
 u.hash=new URLSearchParams({p:password.value}).toString();
-frame=document.createElement('iframe');frame.title=mode==='camera'?'Prévia da câmera':'Vídeo recebido';frame.allow=mode==='camera'?'camera; microphone; autoplay; fullscreen':'autoplay; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='no-referrer';frame.src=u.href;const overlay=document.createElement('div');overlay.className='stamp';const label=document.createElement('span');label.textContent=nameInput.value.trim()||'WA Monitor';const clock=document.createElement('span');clock.id='clock';overlay.append(label,clock);const exit=document.createElement('button');exit.type='button';exit.className='exit-expanded';exit.textContent='Sair da tela cheia';exit.onclick=closeExpanded;$('video').replaceChildren(frame,overlay,exit);started=Date.now();clearInterval(ticker);tick();ticker=setInterval(tick,1000);$('connection').textContent='Sessão aberta · vídeo ainda não confirmado';$('setup').hidden=true;$('session').hidden=false;$('sessionTitle').textContent=mode==='camera'?'Minha câmera':'Monitoramento';$('sharing').hidden=mode!=='camera';$('sessionNote').textContent=mode==='camera'?'Permita a câmera e o microfone. Confirme a imagem no outro celular.':'Aguarde a câmera transmitir. Toque no vídeo se o navegador bloquear a reprodução.';$('switchCam').hidden=mode!=='camera';wasConnected=false;status('Conectando · aguarde a primeira imagem.');keepAwake(++epoch);resetStats();clearInterval(statsTimer);if(mode==='viewer'){statsTimer=setInterval(pollStats,4000);pollStats();}};
-function resetStats(){lastStats=0;lastFrames=null;lastAdvance=0;statsStarted=Date.now();statsNonce=random();$('videoHealth').hidden=mode!=='viewer';videoHealth('Verificando recepção de vídeo…','');}
-function videoHealth(text,state){$('videoHealth').textContent=text;$('videoHealth').dataset.state=state;}
-function pollStats(){if(!frame||mode!=='viewer')return;const now=Date.now();if(now-(lastStats||statsStarted)>15000)videoHealth('Sem estatísticas recentes · vídeo não confirmado','lost');send({getStats:true,cib:statsNonce});}
-function videoFrames(obj,depth=0){if(!obj||typeof obj!=='object'||depth>8)return [];let result=[];const kind=String(obj.kind||obj.mediaType||'').toLowerCase();if(kind==='video'||(!kind&&typeof obj.framesDecoded==='number')){if(typeof obj.framesDecoded==='number'&&Number.isFinite(obj.framesDecoded)&&obj.framesDecoded>=0)result.push(obj.framesDecoded);}for(const v of Object.values(obj))if(v&&typeof v==='object')result=result.concat(videoFrames(v,depth+1));return result;}
-window.addEventListener('message',e=>{if(mode!=='viewer'||!frame||e.origin!==origin||e.source!==frame.contentWindow||!e.data||e.data.cib!==statsNonce||!e.data.stats)return;const inbound=e.data.stats.inbound||e.data.stats.inbound_stats;const values=videoFrames(inbound);lastStats=Date.now();if(!values.length){videoHealth('Estatísticas de quadros indisponíveis · vídeo não confirmado','');lastFrames=null;return;}const total=values.reduce((a,b)=>a+b,0);if(lastFrames===null||total<lastFrames){lastFrames=total;lastAdvance=lastStats;videoHealth('Verificando atualização dos quadros…','');return;}if(total>lastFrames){lastAdvance=lastStats;videoHealth('Quadros de vídeo recebidos recentemente','connected');}else if(lastStats-lastAdvance>=12000){videoHealth('Atenção: sem novos quadros há pelo menos 12 segundos','lost');}lastFrames=total;});
-function health(text,state){$('connection').textContent=text;$('connection').dataset.state=state;}function reconnect(){if(!frame)return;resetStats();wasConnected=false;clearTimeout(retryTimer);retryTimer=null;frame.src=frame.src;health('Reconectando · aguarde confirmação','lost');}
+frame=document.createElement('iframe');frame.title=mode==='camera'?'Prévia da câmera':'Vídeo recebido';frame.allow=mode==='camera'?'camera; microphone; autoplay; fullscreen':'autoplay; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='no-referrer';frame.src=u.href;const overlay=document.createElement('div');overlay.className='stamp';const label=document.createElement('span');label.textContent=nameInput.value.trim()||'WA Monitor';const clock=document.createElement('span');clock.id='clock';overlay.append(label,clock);const exit=document.createElement('button');exit.type='button';exit.className='exit-expanded';exit.textContent='Sair da tela cheia';exit.onclick=closeExpanded;$('video').replaceChildren(frame,overlay,exit);started=Date.now();clearInterval(ticker);tick();ticker=setInterval(tick,1000);$('connection').textContent='Sessão aberta · vídeo ainda não confirmado';$('setup').hidden=true;$('session').hidden=false;$('sessionTitle').textContent=mode==='camera'?'Minha câmera':'Monitoramento';$('sharing').hidden=mode!=='camera';$('sessionNote').textContent=mode==='camera'?'Permita a câmera e o microfone. Confirme a imagem no outro celular.':'Aguarde a câmera transmitir. Toque no vídeo se o navegador bloquear a reprodução.';$('switchCam').hidden=mode!=='camera';wasConnected=false;status('');keepAwake(++epoch);beginMonitor();};
+let monitor;
+function beginMonitor(){
+  clearInterval(statsTimer);
+  monitor={first:0,last:0,attempt:started,retries:0,automatic:0,counts:{},nonce:random(),down:started,lost:0,rtt:null};
+  $('videoHealth').hidden=mode!=='viewer';
+  if(mode==='viewer'){
+    frame.onload=pollStats;
+    statsTimer=setInterval(pollStats,1500);
+    pollStats();
+  }
+}
+function health(text,state){$('connection').textContent=text;$('connection').dataset.state=state;}
+function reconnect(){
+  if(!frame)return;
+  monitor.retries++;
+  monitor.attempt=Date.now();
+  monitor.counts={};
+  monitor.nonce=random();
+  monitor.rtt=null;
+  if(!monitor.down)monitor.down=monitor.attempt;
+  frame.src=frame.src;
+  health('Reconectando','lost');
+}
+function showHealth(now){
+  const m=monitor, since=now-Math.max(m.last,m.attempt);
+  let label='Conectando';
+  if(!navigator.onLine)label='Sem sinal';
+  else if(m.last && !m.down && since<9000)label='Recebendo vídeo';
+  else if(m.last && since>=9000 && since<20000)label='Conexão instável';
+  else if(since>=20000)label='Sem sinal';
+  else if(m.retries)label='Reconectando';
+  else if(since>=5000)label='Aguardando câmera';
+  if(label!=='Recebendo vídeo' && !m.down)m.down=m.last?Math.min(now,m.last+9000):now;
+  health(label,label==='Recebendo vídeo'?'connected':'lost');
+  const seconds=ms=>(ms/1000).toFixed(1)+' s';
+  $('videoHealth').textContent=[
+    'Primeira imagem confirmada: '+(m.first?seconds(m.first-started):'aguardando'),
+    'Últimos quadros observados: '+(m.last?new Date(m.last).toLocaleTimeString('pt-BR'):'—'),
+    'Reconexões: '+m.retries,
+    'Tempo sem confirmação: '+seconds(m.lost+(m.down?now-m.down:0)),
+    'RTT da rede: '+(label==='Recebendo vídeo' && Number.isFinite(m.rtt)?Math.round(m.rtt)+' ms':'indisponível')
+  ].join(' · ');
+}
+function pollStats(){
+  if(!frame || mode!=='viewer' || document.hidden)return;
+  const now=Date.now(),m=monitor;
+  showHealth(now);
+  if(!navigator.onLine)return;
+  // Deixe ICE e o provedor recuperarem a conexão antes de recarregar o player.
+  if(m.automatic<3 && now-Math.max(m.last,m.attempt)>=[22000,45000,90000][m.automatic]){
+    m.automatic++;
+    reconnect();
+    return;
+  }
+  send({getStats:true,cib:m.nonce});
+}
+window.addEventListener('message',e=>{
+  if(!frame || mode!=='viewer' || e.origin!==origin || e.source!==frame.contentWindow ||
+     e.data?.cib!==monitor.nonce || !navigator.onLine)return;
+  const stream=(e.data.stats?.inbound || e.data.stats?.inbound_stats)?.[activeCode];
+  if(!stream)return;
+  const m=monitor,counts={};
+  let advanced=false;
+  for(const [id,track] of Object.entries(stream)){
+    if(!track || typeof track!=='object')continue;
+    const count=track.framesDecoded ?? track._decodeFrames ?? track._framesDecoded;
+    if(!Number.isSafeInteger(count)||count<0||track.kind==='audio')continue;
+    counts[id]=count;
+    if(id in m.counts && count>m.counts[id])advanced=true;
+  }
+  m.counts=counts;
+  if(advanced){
+    const now=Date.now();
+    m.rtt=stream['Peer-to-Peer_Connection']?.Round_Trip_Time_ms;
+    if(m.down)m.lost+=now-m.down;
+    m.down=0;
+    m.last=now;
+    if(!m.first)m.first=now;
+    showHealth(now);
+  }
+});
 $('saveCamera').onclick=()=>{if(!code.checkValidity()){ $('credentials').open=true;code.reportValidity();return;}try{const items=favorites().filter(x=>x.code!==code.value);items.unshift({code:code.value,name:nameInput.value.trim()||code.value});localStorage.setItem('wa-monitor-favorites',JSON.stringify(items.slice(0,30)));refreshFavorites();$('favorites').value=code.value;alert('Câmera salva. A senha não foi armazenada.');}catch{alert('Não foi possível salvar.');}};
 $('forgetCamera').onclick=()=>{try{localStorage.setItem('wa-monitor-favorites',JSON.stringify(favorites().filter(x=>x.code!==code.value)));refreshFavorites();}catch{}};
 $('retry').onclick=reconnect;
@@ -53,8 +128,13 @@ const c=document.createElement('canvas');c.width=c.height=(N+8)*5;const ctx=c.ge
 }
 $('qr').onclick=()=>{try{const u=new URL(link());u.hash=new URLSearchParams({view:activeCode,p:password.value}).toString();renderQR(u.href,$('qrImage'));$('qrPanel').hidden=false;}catch{status('Não foi possível gerar QR Code. Use Copiar link.');}};$('hideQR').onclick=()=>{$('qrPanel').hidden=true;$('qrImage').replaceChildren();};
 $('copyPassword').onclick=async()=>{try{await navigator.clipboard.writeText(password.value);status('Senha copiada. Compartilhe apenas com pessoa autorizada.');}catch{status('Não foi possível copiar. Consulte a senha nas configurações.');}};
-window.addEventListener('offline',()=>{if(frame)health('Internet indisponível neste aparelho','lost');});window.addEventListener('online',()=>{if(frame)reconnect();});
-window.addEventListener('message',e=>{if(e.origin!==origin||e.source!==frame?.contentWindow||!e.data||typeof e.data!=='object')return;const d=e.data;if(d.action!==(mode==='camera'?'push-connection':'view-connection'))return;if(d.value===false){health('Conexão interrompida · imagem pode estar parada','lost');if(mode==='viewer'&&wasConnected&&!retryTimer){wasConnected=false;retryTimer=setTimeout(reconnect,5000);}}else if(d.value===true||(d.value&&typeof d.value==='object')){wasConnected=true;clearTimeout(retryTimer);retryTimer=null;health('Conexão detectada · confira se o vídeo está em movimento','connected');}});
+window.addEventListener('offline',()=>{if(!frame)return;if(mode==='viewer'){monitor.down ||= Date.now();monitor.counts={};showHealth(Date.now());}else health('Sem sinal','lost');});
+window.addEventListener('online',()=>{if(frame && mode==='viewer')pollStats();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden && frame && mode==='viewer')pollStats();});
+window.addEventListener('message',e=>{
+  if(mode==='camera' && frame && e.source===frame.contentWindow && e.origin===origin && e.data?.action==='push-connection')
+    health(e.data.value?'Monitor conectado · recepção deve ser confirmada no monitor':'Aguardando monitor','');
+});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false;});$('install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;$('install').hidden=true;}};
 $('audio').onclick=()=>{send(mode==='camera'?{mic:'toggle'}:{mute:'toggle'});status('Comando de áudio enviado.');};$('stop').onclick=stop;function closeExpanded(){const v=$('video');v.classList.remove('expanded');document.body.classList.remove('video-expanded');if(document.fullscreenElement===v&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});$('full').textContent='Tela cheia';}
 $('full').onclick=()=>{if(!frame)return;const v=$('video');if(v.classList.contains('expanded')||document.fullscreenElement===v){closeExpanded();return;}v.classList.add('expanded');document.body.classList.add('video-expanded');$('full').textContent='Sair da tela cheia';if(v.requestFullscreen&&document.fullscreenEnabled){try{const p=v.requestFullscreen();if(p&&p.catch)p.catch(()=>{});}catch{}}};document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('video').classList.contains('expanded'))closeExpanded();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExpanded();});
